@@ -1,4 +1,3 @@
 **/target/
-data.txt
-test*.txt
+*.txt
 /.vscode/
