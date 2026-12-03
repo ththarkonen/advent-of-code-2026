@@ -31,7 +31,7 @@ pub fn count_tree_squares( tree_map: &Array2<i32>) -> Vec<usize> {
     let mut tree_squares_rotating = 0;
 
     for ii in 1 .. n + 1 {
-        for shift in 0..ii-1 {
+        for shift in 0 .. ii - 1 {
 
             let dims_ii = ( ii, ii);
             let mut kernel_ii = Array2::<i32>::zeros( dims_ii );
