@@ -5,3 +5,4 @@ members = ["day*", "tools"]
 [workspace.dependencies]
 tools = { path = "tools" }
 ndarray = "0.17"
+ndarray-conv = "*"

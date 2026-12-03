@@ -3,21 +3,18 @@ use std::{collections::{HashMap, HashSet}};
 pub fn parse_distance_map( line: &str ) -> HashMap<char, HashMap<char, i32>> {
 
     let mut distance_map:HashMap<char, HashMap<char, i32>> = HashMap::new();
-
     let unique_characters: HashSet<char>  = line.chars().collect();
 
     for start in &unique_characters {
 
         let start_index = line.chars().position(|c| &c == start).unwrap();
-        let temp_sequence = &line[start_index..];
+        let temp_sequence = &line[start_index + 1..];
 
         let distance_entry = distance_map.entry( *start ).or_default();
-        distance_entry.entry( *start ).or_insert( unique_characters.len() as i32 );
 
         for stop in &unique_characters {
-            if start == stop { continue }
 
-            let stop_index = temp_sequence.chars().position(|c| &c == stop ).unwrap();
+            let stop_index = temp_sequence.chars().position(|c| &c == stop ).unwrap() + 1;
             distance_entry.entry( *stop ).or_insert( stop_index as i32 );
         }
     }

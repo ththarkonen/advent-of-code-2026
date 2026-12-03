@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 tools.workspace = true
+ndarray.workspace = true
+ndarray-conv.workspace = true
