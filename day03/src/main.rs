@@ -11,7 +11,7 @@ const FOLDER_NAME: &str = env!("CARGO_MANIFEST_DIR");
 fn main() -> io::Result<()> {
 
     let arguments: Vec<String> = env::args().collect();
-    let filename = &arguments[1];
+    let filename = &arguments.get(1).map(String::as_str).unwrap_or("test.txt");
 
     let input_path = Path::new( FOLDER_NAME ).join(filename);
 

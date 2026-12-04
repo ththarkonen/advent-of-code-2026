@@ -12,7 +12,7 @@ fn main() -> io::Result<()> {
     let arguments: Vec<String> = env::args().collect();
     let filename = arguments.get(1)
                         .map(String::as_str)
-                        .unwrap_or("test.xt");
+                        .unwrap_or("test.txt");
 
     let input_path = Path::new( FOLDER_NAME ).join(filename);
     let lines = read_lines(input_path);
