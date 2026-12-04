@@ -6,4 +6,3 @@ members = ["day*", "tools"]
 tools = { path = "tools" }
 ndarray = "0.17"
 ndarray-conv = "*"
-math = "*"

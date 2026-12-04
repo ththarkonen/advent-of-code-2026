@@ -1,4 +1,4 @@
-use std::{collections::HashSet, slice::Windows};
+use std::{collections::HashSet};
 use itertools::Itertools;
 
 fn compare_colors( repeating_pattern: &str, line: &str) -> bool {
@@ -29,12 +29,8 @@ pub fn compute_minimum_pattern_length( line: &String) -> usize {
     let n = line.len();
     let colors: HashSet<char> = line.chars().filter(|&c| c != '?').collect();
     let n_colors = colors.len();
-    
-    println!("{:?} {}", colors, n_colors);
 
-    if n_colors == 0 || n_colors == 1 {
-        return 1
-    }
+    if n_colors == 0 || n_colors == 1 { return 1 }
 
     for ii in 2..n+1 {
 
@@ -49,14 +45,18 @@ pub fn compute_minimum_pattern_length( line: &String) -> usize {
             let valid_pattern = compare_colors( repeating_pattern, line);
 
             if valid_pattern { return ii }
-        } 
+        }
 
-        for color_perm in colors.iter().permutations( wildcard_inds.len() ) {
+        let n_wildcards = wildcard_inds.len();
+        let color_permutations = (0..n_wildcards)
+                                                .map(|_| colors.iter() ).multi_cartesian_product();
+
+        for color_perm in color_permutations {
 
             let mut counter = 0;
             
             for jj in &wildcard_inds {
-                println!("{:?} {:?}", color_perm, colors);
+
                 let range = jj .. &(jj + 1);
                 starting_pattern.replace_range( range, &color_perm[counter].to_string());
                 counter += 1;
@@ -66,12 +66,52 @@ pub fn compute_minimum_pattern_length( line: &String) -> usize {
             let repeating_pattern = &starting_pattern.repeat(n_repeats)[0..n];
 
             let valid_pattern = compare_colors( repeating_pattern, line);
-
             if valid_pattern { return ii }
         }
     }
 
     return n
+}
+
+pub fn compute_minimum_length_eff( line: &String) -> usize {
+
+    let n = line.len();
+    let colors: HashSet<char> = line.chars().filter(|&c| c != '?').collect();
+    let n_colors = colors.len();
+
+    if n_colors == 0 || n_colors == 1 {
+        return 1
+    }
+
+    for ii in 2..n {
+
+        let mut valid = true;
+        let mut repeating_pattern: Vec<char> = [].to_vec();
+
+        for _jj in 0..ii {
+            repeating_pattern.push('?');
+        }
+
+        for jj in 0..n {
+            
+            let c_jj = line.chars().nth(jj).unwrap();
+            if c_jj == '?' { continue };
+
+            let pattern_index = jj % ii;
+            if repeating_pattern[ pattern_index ] == '?' {
+                repeating_pattern[ pattern_index ] = c_jj;
+            }
+
+            if repeating_pattern[ pattern_index ] != c_jj {
+                valid = false;
+                break;
+            }
+        }
+
+        if valid { return ii }
+    }
+
+    n
 }
 
 pub fn compute_minimum_pattern_lengths( lines: &Vec<String>) -> Vec<usize> {
