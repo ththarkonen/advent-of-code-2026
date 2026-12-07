@@ -16,15 +16,16 @@ fn main() -> io::Result<()> {
     let lines = read_lines(input_path);
 
     let nodes = shovellib::parse_node_locations( &lines );
+    let nodes_linear = shovellib::parse_node_locations_linear( &lines );
+
     let shovel_ii = nodes.get("SHOVEL").unwrap().0;
     let shovel_jj = nodes.get("SHOVEL").unwrap().1;
 
-    println!("{:?}", nodes.get("BJ"));
-    println!("{:?}", nodes.get("HWTJG"));
-    println!("{:?}", nodes.get("PWP"));
+    let x_ii = nodes_linear.get("X").unwrap().0;
+    let x_jj = nodes_linear.get("X").unwrap().1;
     
     println!("Part 1: {},{}", shovel_ii, shovel_jj);
-    println!("Part 2: {}", 2);
+    println!("Part 2: {},{}", x_ii, x_jj);
 
     Ok(())
 }
