@@ -17,7 +17,7 @@ fn main() -> io::Result<()> {
 
     let ( seed, start, length) = passwordlib::parse_lines( &lines );
     let password_1 = passwordlib::extend_seed( &seed, &start, &length);
-    let password_2 = passwordlib::backward_parse_seed( &seed, &start, &length);
+    let password_2 = passwordlib::backward_seed( &seed, &start, &length, &100000000000000);
 
     println!("Part 1: {}", password_1);
     println!("Part 2: {}", password_2);

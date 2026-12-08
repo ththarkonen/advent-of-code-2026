@@ -24,9 +24,6 @@ pub fn extend_seed( seed: &String, start: &usize, length: &usize) -> String {
         relevant_seed = relevant_seed[1..].to_string();
         relevant_seed = relevant_seed + &relevant_part.chars().rev().collect::<String>();
 
-        //println!("Step {}:", current_pointer);
-        //println!("{}", relevant_seed);
-
         relevant_length = relevant_part.len() + current_pointer;
         current_pointer += 1;
     }
@@ -35,27 +32,36 @@ pub fn extend_seed( seed: &String, start: &usize, length: &usize) -> String {
     let stop_index = start_index + length;
     let password = relevant_part[start_index..stop_index].to_string();
 
-    println!("{}", password);
-
     password
 }
 
-pub fn backward_parse_seed( seed: &String, start: &usize, length: &usize) -> String {
+fn previous_index( index: &usize, seed_len: &usize, ) -> usize {
+    if index < seed_len { return *index };
 
-    let extension_start = 1000 + 449;
+    let c = (index - seed_len) as f64;
+    let n_iterations_float = -0.5 + 0.5 * ( 1.0 + 8.0 * c ).sqrt();
+    let n_iterations = n_iterations_float.floor() as usize;
+
+    let start_index = n_iterations * ( n_iterations + 1 ) / 2;
+    let offset = index - seed_len - start_index;
+
+    let result = 2 * n_iterations - offset;
+    previous_index(&result, seed_len)
+}
+
+pub fn backward_seed( seed: &String, start: &usize, length: &usize, offset: &usize) -> String {
+
+    let extension_start = offset + start - 1;
     let extension_stop = extension_start + length;
 
-    let c = extension_start - seed.len();
-    let n = -1.0 + (1.0 + 8.0*c as f64).sqrt();
-    let mut inds: Vec<usize> = (extension_start..extension_stop).collect();
+    let seed_len = seed.len();
+    let password_inds: Vec<usize> = (extension_start..extension_stop).collect();
 
-    let c = extension_start as f64 - seed.len() as f64;
-    let n = (-0.5 + 0.5 * ( 1.0 + 8.0*c ).sqrt()).ceil() as usize;
+    let seed_inds: Vec<usize> = password_inds.into_iter().map(|ind|  previous_index( &ind, &seed_len) ).collect();
+    let password: String = seed_inds
+                           .iter()
+                           .map(|&ii| seed.chars().nth(ii).unwrap() )
+                           .collect();
 
-    for ii in (1..n+1).rev() {
-        inds = inds.into_iter().map(|ind| ind - ii).rev().collect();
-        println!("{:?} {}", inds, ii);
-    }
-
-    "".to_string()
+    password
 }
